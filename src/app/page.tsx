@@ -5,9 +5,28 @@ import WhyBixSync from "@/components/WhyBixSync";
 import Downloads from "@/components/Downloads";
 import Footer from "@/components/Footer";
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "BixSync",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Windows, macOS, Linux",
+  description:
+    "Zero-config, peer-to-peer folder-based local network file synchronization built in Rust. No central server, no cloud.",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+};
+
 export default function Home() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#0b0f19] via-[#0e1424] to-[#111827] text-slate-100">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Subtle dot-grid overlay */}
       <div className="pointer-events-none fixed inset-0 bg-dot-grid opacity-70" />
 
