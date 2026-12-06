@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import HowItWorks from "@/components/HowItWorks";
 import AIUseDisclouser from "@/components/AIUseDisclouser";
 import WhyBixSync from "@/components/WhyBixSync";
+import Downloads from "@/components/Downloads";
 
 export default function Home() {
   return (
@@ -29,6 +30,7 @@ export default function Home() {
         <HowItWorks />
         <AIUseDisclouser />
         <WhyBixSync />
+        <Downloads />
       </main>
     </div>
   );
