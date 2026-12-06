@@ -3,6 +3,7 @@ import HowItWorks from "@/components/HowItWorks";
 import AIUseDisclouser from "@/components/AIUseDisclouser";
 import WhyBixSync from "@/components/WhyBixSync";
 import Downloads from "@/components/Downloads";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -31,6 +32,7 @@ export default function Home() {
         <AIUseDisclouser />
         <WhyBixSync />
         <Downloads />
+        <Footer />
       </main>
     </div>
   );
