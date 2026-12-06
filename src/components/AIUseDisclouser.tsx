@@ -35,7 +35,7 @@ export default function AIUseDisclouser() {
               BixSync Software
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
-              AI was used strictly for error analysis and debugging. The entire
+              AI was used strictly for analysis and debugging. The entire
               codebase was written by a human developer, with no AI-generated
               code copied or pasted.
             </p>

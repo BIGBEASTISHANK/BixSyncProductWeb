@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BixSync Website
+
+The official product website for **[BixSync](https://github.com/BIGBEASTISHANK/BixSync)** - a lightweight, zero-config, peer-to-peer (P2P) folder-based local network (LAN) file synchronization tool built in Rust.
+
+## Tech Stack
+
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router, Turbopack)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **Animations:** `motion/react`
+- **Icons:** `react-icons`
+- **Release Notes Rendering:** `react-markdown`
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+└── components/
+    ├── AIUseDisclouser.tsx
+    ├── Downloads.tsx
+    ├── Footer.tsx
+    ├── Hero.tsx
+    ├── HowItWorks.tsx
+    └── WhyBixSync.tsx
+```
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and start the development server:
 
 ```bash
-npm run dev
-# or
+yarn install
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+yarn build
+yarn start
+```
 
-## Learn More
+## AI Use Declaration
 
-To learn more about Next.js, take a look at the following resources:
+- **Website:** AI-assisted tools were used to design and build this product website.
+- **BixSync Software:** AI was used strictly for analysis and debugging. The entire Rust codebase was written by a human developer, with no AI-generated code copied or pasted.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Links
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **BixSync Repository:** [github.com/BIGBEASTISHANK/BixSync](https://github.com/BIGBEASTISHANK/BixSync)
+- **Downloads (GitHub Releases):** [github.com/BIGBEASTISHANK/BixSync/releases](https://github.com/BIGBEASTISHANK/BixSync/releases)
+- **Author:** [BIGBEASTISHANK](https://bigbeastishank.com)
