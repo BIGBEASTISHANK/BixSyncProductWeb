@@ -1,5 +1,7 @@
 import Hero from "@/components/Hero";
 import HowItWorks from "@/components/HowItWorks";
+import AIUseDisclouser from "@/components/AIUseDisclouser";
+
 export default function Home() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#0b0f19] via-[#0e1424] to-[#111827] text-slate-100">
@@ -24,6 +26,7 @@ export default function Home() {
       <main className="relative z-10 mx-auto max-w-6xl px-6 pt-14 pb-16 sm:px-8 lg:px-12 lg:pt-20">
         <Hero />
         <HowItWorks />
+        <AIUseDisclouser />
       </main>
     </div>
   );
