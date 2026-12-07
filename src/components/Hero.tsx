@@ -65,7 +65,7 @@ export default function Hero() {
             className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#f97316] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#f97316]/25 transition hover:bg-[#ea580c] focus:outline-none focus:ring-2 focus:ring-[#f97316] focus:ring-offset-2 focus:ring-offset-[#0b0f19] select-none"
           >
             <FiDownload className="h-4 w-4" />
-            Download on GitHub
+            Download BixSync Now
           </a>
 
           <a
@@ -127,10 +127,10 @@ export default function Hero() {
             {/* 4 Device Nodes */}
             <div className="relative z-10 grid grid-cols-2 gap-x-12 gap-y-20 sm:gap-x-20 sm:gap-y-24">
               {[
-                { name: "Laptop", Icon: LuLaptop, accent: "text-slate-200" },
-                { name: "Desktop PC", Icon: FiMonitor, accent: "text-slate-200" },
-                { name: "Mac", Icon: LuLaptop, accent: "text-slate-200" },
-                { name: "Linux PC", Icon: FiTerminal, accent: "text-[#38bdf8]" },
+                { name: "Arch Laptop", Icon: LuLaptop, accent: "text-slate-200" },
+                { name: "Ubuntu PC", Icon: FiMonitor, accent: "text-slate-200" },
+                { name: "NixOS PC", Icon: FiTerminal, accent: "text-[#38bdf8]" },
+                { name: "Fedora Laptop", Icon: LuLaptop, accent: "text-slate-200" },
               ].map(({ name, Icon, accent }, idx) => (
                 <motion.div
                   key={name}
