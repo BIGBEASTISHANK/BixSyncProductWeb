@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Chango, Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "@/styles/globals.css";
 
 const geistSans = Geist({
@@ -12,12 +12,6 @@ const geistMono = Geist_Mono({
 	subsets: ["latin"],
 });
 
-const chango = Chango({
-	weight: "400",
-	variable: "--font-chango",
-	subsets: ["latin"],
-});
-
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bixsync.com";
 
 export const metadata: Metadata = {
@@ -27,7 +21,7 @@ export const metadata: Metadata = {
 		template: "%s | BixSync",
 	},
 	description:
-		"Zero-config, peer-to-peer folder-based local network file synchronization built in Rust. Fast, private LAN sync with no central server and no cloud.",
+		"A lightweight, peer-to-peer local network folder-based file synchronization tool written in Rust. Automatically discovers devices on the same LAN and keeps a shared folder in sync in real time.",
 	keywords: [
 		"BixSync",
 		"peer-to-peer file sync",
@@ -89,9 +83,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 	return (
 		<html
 			lang="en"
-			className={`${geistSans.variable} ${geistMono.variable} ${chango.variable} h-full scroll-smooth antialiased dark`}
+			className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased dark`}
 		>
-			<body className="min-h-full flex flex-col bg-[#0b0f19] text-slate-100 selection:bg-orange-500/30 selection:text-orange-200">
+			<body className="min-h-full flex flex-col bg-[#09090b] text-zinc-100 selection:bg-orange-500/30 selection:text-orange-200">
 				{children}
 			</body>
 		</html>

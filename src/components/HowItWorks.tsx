@@ -1,68 +1,64 @@
-"use client";
-
-import { motion } from "motion/react";
-
 export default function HowItWorks() {
+  const steps = [
+    {
+      num: "01",
+      title: "Run BixSync",
+      description: (
+        <>
+          Zero setup. Automatically discovers other BixSync clients on your
+          local IPv4 network via UDP broadcast on port{" "}
+          <code className="rounded border border-zinc-800 bg-zinc-900 px-1 py-0.5 font-mono text-xs text-zinc-200">
+            2637
+          </code>
+          .
+        </>
+      ),
+    },
+    {
+      num: "02",
+      title: "Drop files in ~/BixSync",
+      description:
+        "A local sync folder is created automatically in your HOME directory and watched recursively, ignoring temporary editor files.",
+    },
+    {
+      num: "03",
+      title: "Syncs peer-to-peer",
+      description:
+        "Creations, edits, and deletions sync directly device-to-device across your LAN with versioned manifest tracking—no cloud required.",
+    },
+  ];
+
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="mt-24"
-    >
-      <div className="mb-10 text-center">
-        <h2 className="font-display text-2xl tracking-wide text-white sm:text-3xl">
-          How It Works
-        </h2>
-        <p className="mt-2 text-sm text-slate-400 sm:text-base">
-          Up and running in seconds-no accounts, no configuration files.
+    <section id="how-it-works" className="mt-24 border-t border-zinc-800/80 pt-14">
+      <div className="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-wider text-orange-500">
+            Workflow
+          </p>
+          <h2 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
+            How it works
+          </h2>
+        </div>
+        <p className="text-sm text-zinc-400">
+          Up and running in seconds—no accounts, no config files.
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-3">
-        {/* Step 1 */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 transition hover:border-slate-700">
-          <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#38bdf8]/10 font-mono text-sm font-bold text-[#38bdf8] select-none">
-            01
+      <div className="grid divide-y divide-zinc-800/80 rounded-xl border border-zinc-800/80 bg-zinc-950/50 md:grid-cols-3 md:divide-x md:divide-y-0">
+        {steps.map((step) => (
+          <div key={step.num} className="p-6 sm:p-7">
+            <span className="font-mono text-xs font-medium text-zinc-500">
+              {step.num}
+            </span>
+            <h3 className="mt-3 text-base font-semibold text-zinc-100">
+              {step.title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+              {step.description}
+            </p>
           </div>
-          <h3 className="text-lg font-semibold text-white">1. Run BixSync</h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-400">
-            Zero setup. Automatically discovers other BixSync clients on your
-            local IPv4 network via UDP broadcast (port{" "}
-            <code className="font-mono text-slate-300">2637</code>).
-          </p>
-        </div>
-
-        {/* Step 2 */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 transition hover:border-slate-700">
-          <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#f97316]/10 font-mono text-sm font-bold text-[#f97316] select-none">
-            02
-          </div>
-          <h3 className="text-lg font-semibold text-white">
-            2. Drop Files in{" "}
-            <code className="font-mono text-[#38bdf8]">~/BixSync</code>
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-400">
-            A local sync folder is created automatically in your HOME directory
-            and watched recursively, ignoring temporary editor files.
-          </p>
-        </div>
-
-        {/* Step 3 */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 transition hover:border-slate-700">
-          <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#38bdf8]/10 font-mono text-sm font-bold text-[#38bdf8] select-none">
-            03
-          </div>
-          <h3 className="text-lg font-semibold text-white">
-            3. Syncs Peer-to-Peer
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-400">
-            Creations, edits, and deletions sync directly device-to-device
-            across your LAN with versioned manifest tracking-no cloud required.
-          </p>
-        </div>
+        ))}
       </div>
-    </motion.section>
+    </section>
   );
 }

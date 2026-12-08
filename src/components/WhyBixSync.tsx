@@ -1,90 +1,87 @@
-"use client";
-
-import { motion } from "motion/react";
-import { FiLock, FiRepeat, FiZap } from "react-icons/fi";
-
 export default function WhyBixSync() {
+  const pillars = [
+    {
+      label: "Discovery",
+      title: "Automatic Peer Discovery",
+      description:
+        "Broadcasts and listens on the local network to find other devices running BixSync with zero manual IP configuration.",
+    },
+    {
+      label: "Watcher",
+      title: "Real-Time File Watching",
+      description:
+        "Monitors your sync folder for file changes and propagates updates immediately across connected peers.",
+    },
+    {
+      label: "Manifest",
+      title: "Manifest Tracking",
+      description:
+        "Maintains a local manifest to keep track of synced files and prevent stale overwrites.",
+    },
+    {
+      label: "Runtime",
+      title: "Fast & Lightweight",
+      description:
+        "Built in Rust (edition 2024) with minimal dependencies and compiled to a single native executable.",
+    },
+  ];
+
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="mt-20"
-    >
-      <div className="mb-8 text-center">
-        <h2 className="font-display text-2xl tracking-wide text-white sm:text-3xl">
-          Why BixSync
-        </h2>
-        <p className="mt-2 text-sm text-slate-400 sm:text-base">
-          Built for speed, simplicity, and complete local privacy.
-        </p>
-      </div>
-
-      <div className="grid gap-5 md:grid-cols-3">
-        <div className="flex items-start gap-4 rounded-xl border border-slate-800/80 bg-slate-900/35 p-5">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#38bdf8]/10 text-[#38bdf8]">
-            <FiRepeat className="h-5 w-5" />
-          </div>
-          <div>
-            <h3 className="text-base font-semibold text-white">
-              True Peer-to-Peer
-            </h3>
-            <p className="mt-1 text-sm text-slate-400">
-              Direct device-to-device transfers with no central server
-              bottleneck.
-            </p>
-          </div>
+    <section id="why-bixsync" className="mt-24 border-t border-zinc-800/80 pt-14">
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <p className="font-mono text-xs uppercase tracking-wider text-orange-500">
+            Architecture
+          </p>
+          <h2 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
+            Built for speed and local privacy
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Designed for teams and developers who want instant LAN file
+            synchronization without cloud accounts or manual server setup.
+          </p>
         </div>
 
-        <div className="flex items-start gap-4 rounded-xl border border-slate-800/80 bg-slate-900/35 p-5">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#f97316]/10 text-[#f97316]">
-            <FiZap className="h-5 w-5" />
-          </div>
-          <div>
-            <h3 className="text-base font-semibold text-white">Rust-Powered</h3>
-            <p className="mt-1 text-sm text-slate-400">
-              Built with Rust 2024 edition for fast, memory-safe, low-overhead
-              syncing.
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-4 rounded-xl border border-slate-800/80 bg-slate-900/35 p-5">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
-            <FiLock className="h-5 w-5" />
-          </div>
-          <div>
-            <h3 className="text-base font-semibold text-white">
-              Versioned &amp; 100% Local
-            </h3>
-            <p className="mt-1 text-sm text-slate-400">
-              Manifest-tracked updates prevent stale overwrites, and your files
-              never leave your LAN.
-            </p>
-          </div>
+        <div className="divide-y divide-zinc-800/80 rounded-xl border border-zinc-800/80 bg-zinc-950/50 lg:col-span-8">
+          {pillars.map((pillar) => (
+            <div
+              key={pillar.title}
+              className="grid gap-2 p-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+            >
+              <span className="font-mono text-xs text-zinc-500 sm:col-span-3">
+                {pillar.label}
+              </span>
+              <div className="sm:col-span-9">
+                <h3 className="text-base font-semibold text-zinc-100">
+                  {pillar.title}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-zinc-400">
+                  {pillar.description}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
       {/* Real-World Scenario Callout */}
-      <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/50 p-6 sm:p-7">
-        <p className="font-mono text-xs font-semibold tracking-wider text-[#38bdf8] uppercase">
-          Built for Fast Collaboration
+      <div className="mt-8 rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-6 sm:p-7">
+        <p className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+          Use Case • Hackathons &amp; Local Teams
         </p>
-        <h3 className="mt-1.5 text-lg font-semibold text-white">
-          At a hackathon? Skip the file-sharing hassle.
+        <h3 className="mt-1.5 text-base font-semibold text-zinc-100">
+          Skip the file-sharing hassle on local networks.
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-300">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
           Normally, sharing assets with your team means juggling LocalSend,
-          WhatsApp, Discord, Google Drive, or spending time setting up a local
-          file server. With BixSync, there is zero setup-just run it, drop your
-          files into{" "}
-          <code className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-[#38bdf8]">
+          WhatsApp, Discord, Google Drive, or spinning up a local HTTP server.
+          With BixSync, there is zero setup—run it, drop your files into{" "}
+          <code className="rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
             ~/BixSync
           </code>
           , and they sync automatically with everyone on your LAN.
         </p>
       </div>
-    </motion.section>
+    </section>
   );
 }

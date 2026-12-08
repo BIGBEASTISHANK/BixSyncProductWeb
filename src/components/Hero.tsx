@@ -1,14 +1,4 @@
-"use client";
-
-import { motion } from "motion/react";
-import {
-  FiDownload,
-  FiFolder,
-  FiGithub,
-  FiMonitor,
-  FiTerminal,
-} from "react-icons/fi";
-import { LuLaptop } from "react-icons/lu";
+import { FiDownload, FiGithub } from "react-icons/fi";
 
 const REPO_URL = "https://github.com/BIGBEASTISHANK/BixSync";
 
@@ -16,150 +6,109 @@ export default function Hero() {
   return (
     <section className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
       {/* Left Column */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: "easeOut" }}
-        className="lg:col-span-6"
-      >
-        {/* Logo + Wordmark */}
-        <div className="mb-8 inline-flex items-center gap-3.5">
-          <div className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border border-slate-700/70 bg-slate-900/90 shadow-lg shadow-orange-500/10">
-            <img
-              src="/BixSync.png"
-              alt="BixSync Logo"
-              className="h-full w-full object-cover select-none"
-            />
-          </div>
-          <div className="flex items-center gap-2.5">
-            <span className="font-display text-2xl tracking-wide text-white">
-              BixSync
-            </span>
-            <span className="rounded-full border border-orange-500/30 bg-orange-500/10 px-2.5 py-0.5 font-mono text-xs font-medium text-orange-400 select-none">
-              Rust • v2.30.11
-            </span>
-          </div>
+      <div className="lg:col-span-6">
+        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-3 py-1 font-mono text-xs text-zinc-400">
+          <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
+          <span>Rust 2024 • Local-First P2P Sync</span>
         </div>
 
-        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
-          Peer-to-Peer Folder based LAN File Sync,{" "}
-          <span className="bg-gradient-to-r from-[#f97316] to-amber-400 bg-clip-text text-transparent">
-            Powered by Rust.
-          </span>
+        <h1 className="text-4xl font-bold tracking-tight text-zinc-50 sm:text-5xl lg:leading-[1.1]">
+          Peer-to-peer LAN file sync, without the cloud.
         </h1>
 
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-          Zero-config LAN peer discovery over UDP and direct peer-to-peer folder
-          syncing. Drop files into{" "}
-          <code className="rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-sm text-[#38bdf8]">
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+          A lightweight, peer-to-peer local network folder-based file
+          synchronization tool written in Rust. BixSync automatically discovers
+          other devices on the same LAN and keeps{" "}
+          <code className="rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-sm text-zinc-200">
             ~/BixSync
           </code>{" "}
-          and creations, edits, and deletions sync across your local devices in
-          real time-no cloud, no central server.
+          in sync across all of them in real time.
         </p>
 
         {/* CTA Buttons */}
-        <div className="mt-8 flex flex-wrap items-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           <a
             href="#downloads"
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#f97316] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#f97316]/25 transition hover:bg-[#ea580c] focus:outline-none focus:ring-2 focus:ring-[#f97316] focus:ring-offset-2 focus:ring-offset-[#0b0f19] select-none"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-orange-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 focus:ring-offset-[#09090b]"
           >
             <FiDownload className="h-4 w-4" />
-            Download BixSync Now
+            Download BixSync
           </a>
 
           <a
             href={REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/60 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800/80 hover:text-white focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:ring-offset-[#0b0f19] select-none"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/60 px-5 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-zinc-700 hover:bg-zinc-900 hover:text-white focus:outline-none focus:ring-2 focus:ring-zinc-600 focus:ring-offset-2 focus:ring-offset-[#09090b]"
           >
             <FiGithub className="h-4 w-4" />
-            View Source on GitHub
+            View on GitHub
           </a>
         </div>
-      </motion.div>
 
-      {/* Right Column: Animated Direct P2P Mesh */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-        className="lg:col-span-6"
-      >
-        <div className="relative rounded-2xl border border-slate-800/90 bg-slate-900/50 p-4 shadow-2xl backdrop-blur-sm sm:p-5">
-          <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-[#38bdf8]/5 via-transparent to-[#f97316]/5" />
+        {/* Technical Spec Strip */}
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-zinc-800/80 pt-5 font-mono text-xs text-zinc-500">
+          <span>Single Native Executable</span>
+          <span>•</span>
+          <span>Manifest Tracking</span>
+          <span>•</span>
+          <span>GPLv3</span>
+        </div>
+      </div>
 
-          <div className="relative z-10 py-2">
-            {/* Animated Mesh Lines (SVG only for lines) */}
-            <svg
-              viewBox="0 0 100 100"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 h-full w-full"
-              aria-hidden="true"
-            >
-              <g
-                stroke="#38bdf8"
-                strokeWidth="2"
-                strokeLinecap="round"
-                opacity="1"
-                vectorEffect="non-scaling-stroke"
-              >
-                <line x1="22" y1="22" x2="78" y2="22" className="animate-mesh-line" />
-                <line x1="22" y1="78" x2="78" y2="78" className="animate-mesh-line-reverse" />
-                <line x1="22" y1="22" x2="22" y2="78" className="animate-mesh-line" />
-                <line x1="78" y1="22" x2="78" y2="78" className="animate-mesh-line-reverse" />
-                <line x1="22" y1="22" x2="78" y2="78" className="animate-mesh-line" />
-                <line x1="78" y1="22" x2="22" y2="78" className="animate-mesh-line-reverse" />
-              </g>
-            </svg>
-
-            {/* Center LAN P2P Badge */}
-            <div className="pointer-events-none absolute top-1/2 left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 select-none">
-              <div className="flex items-center gap-1.5 rounded-full border border-[#38bdf8]/45 bg-[#0f172a] px-3 py-1 shadow-lg shadow-[#38bdf8]/10">
-                <span className="h-2 w-2 rounded-full bg-[#38bdf8] shadow-[0_0_8px_#38bdf8]" />
-                <span className="font-mono text-[11px] font-semibold tracking-wide text-slate-200">
-                  LAN P2P
-                </span>
-              </div>
+      {/* Right Column: Realistic Terminal Session */}
+      <div className="lg:col-span-6">
+        <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-2xl">
+          {/* Terminal Titlebar */}
+          <div className="flex items-center justify-between border-b border-zinc-800/80 bg-zinc-900/60 px-4 py-2.5">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+              <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+              <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
             </div>
-
-            {/* 4 Device Nodes */}
-            <div className="relative z-10 grid grid-cols-2 gap-x-12 gap-y-20 sm:gap-x-20 sm:gap-y-24">
-              {[
-                { name: "Arch Laptop", Icon: LuLaptop, accent: "text-slate-200" },
-                { name: "Ubuntu PC", Icon: FiMonitor, accent: "text-slate-200" },
-                { name: "NixOS PC", Icon: FiTerminal, accent: "text-[#38bdf8]" },
-                { name: "Fedora Laptop", Icon: LuLaptop, accent: "text-slate-200" },
-              ].map(({ name, Icon, accent }, idx) => (
-                <motion.div
-                  key={name}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.25 + idx * 0.08 }}
-                  whileHover={{ y: -3 }}
-                  className="mx-auto flex w-full max-w-[136px] flex-col items-center rounded-xl border border-slate-700/80 bg-[#111827] px-2.5 py-2.5 shadow-lg transition-colors hover:border-slate-600"
-                >
-                  <Icon className={`h-6 w-6 ${accent}`} />
-                  <span className="mt-1.5 text-xs font-semibold text-slate-100">
-                    {name}
-                  </span>
-                  <div className="mt-2 inline-flex items-center gap-1 rounded border border-[#f97316]/45 bg-slate-800/90 px-2 py-0.5">
-                    <FiFolder className="h-3 w-3 text-[#f97316]" />
-                    <span className="font-mono text-[10px] text-slate-300">
-                      BixSync
-                    </span>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+            <span className="font-mono text-xs text-zinc-500">
+              bixsync — ~/BixSync
+            </span>
+            <span className="font-mono text-[11px] text-emerald-500">
+              ● live
+            </span>
           </div>
 
-          <p className="mt-4 text-center font-mono text-xs tracking-wide text-slate-400">
-            Direct P2P Mesh • No Central Server
-          </p>
+          {/* Terminal Output */}
+          <div className="space-y-2 p-5 font-mono text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
+            <div>
+              <span className="text-orange-500">$</span>{" "}
+              <span className="text-zinc-100">bixsync</span>
+            </div>
+            <div className="text-zinc-500">
+              [init] watching ~/BixSync (recursive, ignoring temp files)
+            </div>
+            <div className="text-zinc-500">
+              [udp] broadcasting presence on 0.0.0.0:2637
+            </div>
+            <div className="pt-1 text-emerald-400">
+              [peer] discovered 192.168.1.42 (ubuntu-dev.local)
+            </div>
+            <div className="text-emerald-400">
+              [peer] discovered 192.168.1.87 (thinkpad-arch.local)
+            </div>
+            <div className="pt-1 text-zinc-300">
+              <span className="text-sky-400">[sync]</span>{" "}
+              design-assets/logo.svg{" "}
+              <span className="text-zinc-500">→ 2 peers (14.2 KB, 3ms)</span>
+            </div>
+            <div className="text-zinc-300">
+              <span className="text-sky-400">[sync]</span>{" "}
+              notes/architecture.md{" "}
+              <span className="text-zinc-500">← 192.168.1.42 (v4, 2ms)</span>
+            </div>
+            <div className="pt-1 text-zinc-500">
+              [manifest] state converged • 0 conflicts
+            </div>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
