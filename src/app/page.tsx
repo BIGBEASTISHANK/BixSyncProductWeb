@@ -1,7 +1,7 @@
 import Hero from "@/components/Hero";
 import HowItWorks from "@/components/HowItWorks";
-import AIUseDisclouser from "@/components/AIUseDisclouser";
 import WhyBixSync from "@/components/WhyBixSync";
+import Benchmark from "@/components/Benchmark";
 import Downloads from "@/components/Downloads";
 import Footer from "@/components/Footer";
 
@@ -49,6 +49,9 @@ export default function Home() {
             <a href="#why-bixsync" className="hidden transition hover:text-zinc-100 sm:inline">
               Architecture
             </a>
+            <a href="#benchmark" className="hidden transition hover:text-zinc-100 sm:inline">
+              Benchmark
+            </a>
             <a href="#downloads" className="transition hover:text-zinc-100">
               Downloads
             </a>
@@ -68,7 +71,7 @@ export default function Home() {
         <Hero />
         <HowItWorks />
         <WhyBixSync />
-        <AIUseDisclouser />
+        <Benchmark />
         <Downloads />
         <Footer />
       </main>

@@ -24,7 +24,7 @@ export default function HowItWorks() {
       num: "03",
       title: "Syncs peer-to-peer",
       description:
-        "Creations, edits, and deletions sync directly device-to-device across your LAN with versioned manifest tracking—no cloud required.",
+        "Creations, edits, and deletions sync directly device-to-device across your LAN with versioned manifest tracking, no cloud required.",
     },
   ];
 
@@ -40,7 +40,7 @@ export default function HowItWorks() {
           </h2>
         </div>
         <p className="text-sm text-zinc-400">
-          Up and running in seconds—no accounts, no config files.
+          Up and running in seconds: no accounts, no config files.
         </p>
       </div>
 

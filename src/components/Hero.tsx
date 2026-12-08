@@ -68,7 +68,7 @@ export default function Hero() {
               <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
             </div>
             <span className="font-mono text-xs text-zinc-500">
-              bixsync — ~/BixSync
+              bixsync • ~/BixSync
             </span>
             <span className="font-mono text-[11px] text-emerald-500">
               ● live

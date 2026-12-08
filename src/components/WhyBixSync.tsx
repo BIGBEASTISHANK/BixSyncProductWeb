@@ -75,7 +75,7 @@ export default function WhyBixSync() {
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
           Normally, sharing assets with your team means juggling LocalSend,
           WhatsApp, Discord, Google Drive, or spinning up a local HTTP server.
-          With BixSync, there is zero setup—run it, drop your files into{" "}
+          With BixSync, there is zero setup: run it, drop your files into{" "}
           <code className="rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-xs text-zinc-200">
             ~/BixSync
           </code>
