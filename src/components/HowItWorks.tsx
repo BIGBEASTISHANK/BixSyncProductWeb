@@ -24,7 +24,7 @@ export default function HowItWorks() {
       num: "03",
       title: "Syncs peer-to-peer",
       description:
-        "Creations, edits, and deletions sync directly device-to-device across your LAN with versioned manifest tracking, no cloud required.",
+        "Creations, edits, and deletions sync directly device-to-device across your LAN with versioned manifest tracking via TCP, no cloud required.",
     },
   ];
 
