@@ -1,4 +1,5 @@
 import { FiDownload, FiGithub } from "react-icons/fi";
+import SyncAnimation from "./SyncAnimation";
 
 const REPO_URL = "https://github.com/BIGBEASTISHANK/BixSync";
 
@@ -57,57 +58,9 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Right Column: Realistic Terminal Session */}
+      {/* Right Column: Live LAN Sync Animation */}
       <div className="lg:col-span-6">
-        <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-2xl">
-          {/* Terminal Titlebar */}
-          <div className="flex items-center justify-between border-b border-zinc-800/80 bg-zinc-900/60 px-4 py-2.5">
-            <div className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-              <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-              <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-            </div>
-            <span className="font-mono text-xs text-zinc-500">
-              bixsync • ~/BixSync
-            </span>
-            <span className="font-mono text-[11px] text-emerald-500">
-              ● live
-            </span>
-          </div>
-
-          {/* Terminal Output */}
-          <div className="space-y-2 p-5 font-mono text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
-            <div>
-              <span className="text-orange-500">$</span>{" "}
-              <span className="text-zinc-100">bixsync</span>
-            </div>
-            <div className="text-zinc-500">
-              [init] watching ~/BixSync (recursive, ignoring temp files)
-            </div>
-            <div className="text-zinc-500">
-              [udp] broadcasting presence on 0.0.0.0:2637
-            </div>
-            <div className="pt-1 text-emerald-400">
-              [peer] discovered 192.168.1.42 (ubuntu-dev.local)
-            </div>
-            <div className="text-emerald-400">
-              [peer] discovered 192.168.1.87 (thinkpad-arch.local)
-            </div>
-            <div className="pt-1 text-zinc-300">
-              <span className="text-sky-400">[sync]</span>{" "}
-              design-assets/logo.svg{" "}
-              <span className="text-zinc-500">→ 2 peers (14.2 KB, 3ms)</span>
-            </div>
-            <div className="text-zinc-300">
-              <span className="text-sky-400">[sync]</span>{" "}
-              notes/architecture.md{" "}
-              <span className="text-zinc-500">← 192.168.1.42 (v4, 2ms)</span>
-            </div>
-            <div className="pt-1 text-zinc-500">
-              [manifest] state converged • 0 conflicts
-            </div>
-          </div>
-        </div>
+        <SyncAnimation />
       </div>
     </section>
   );
