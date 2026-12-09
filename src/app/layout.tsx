@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "@/styles/globals.css";
 
 const geistSans = Geist({
@@ -87,6 +88,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 		>
 			<body className="min-h-full flex flex-col bg-[#09090b] text-zinc-100 selection:bg-orange-500/30 selection:text-orange-200">
 				{children}
+				<Script
+					src="https://cdn.counter.dev/script.js"
+					data-id="297190ea-2088-4f36-9e54-cadbfc8c65b7"
+					data-utcoffset="-5"
+					strategy="afterInteractive"
+				/>
 			</body>
 		</html>
 	);
