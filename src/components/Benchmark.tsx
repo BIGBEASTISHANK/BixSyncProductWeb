@@ -7,13 +7,13 @@ const comparisonRows = [
     metric: "Total Elapsed Time (5,000 MiB)",
     bixsync: "35.312 s",
     syncthing: "146.954 s",
-    delta: "4.16× faster",
+    delta: "4.16x faster",
   },
   {
     metric: "Aggregate Effective Throughput",
     bixsync: "141.59 MiB/s (1132.72 Mbit/s)",
     syncthing: "34.03 MiB/s (272.24 Mbit/s)",
-    delta: "4.16× higher",
+    delta: "4.16x higher",
   },
   {
     metric: "Average Time Per 500 MiB File",
@@ -23,15 +23,15 @@ const comparisonRows = [
   },
   {
     metric: "Process RSS (Arch Sender)",
-    bixsync: "2.97–3.11 MiB",
-    syncthing: "33.62–35.81 MiB",
-    delta: "~11× smaller",
+    bixsync: "2.97-3.11 MiB",
+    syncthing: "33.62-35.81 MiB",
+    delta: "~11x smaller",
   },
   {
     metric: "Process RSS (Fedora Receiver)",
-    bixsync: "2.73–2.84 MiB",
-    syncthing: "30.72–30.78 MiB",
-    delta: "~11× smaller",
+    bixsync: "2.73-2.84 MiB",
+    syncthing: "30.72-30.78 MiB",
+    delta: "~11x smaller",
   },
   {
     metric: "Avg System CPU (Sender / Receiver)",
@@ -79,48 +79,57 @@ export default function Benchmark() {
       <div className="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
           <p className="font-mono text-xs uppercase tracking-wider text-orange-500">
-            03 / Technical Benchmark
+            03 / Performance Benchmark
           </p>
           <h2 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
-            BixSync vs. Syncthing
+            BixSync v2.30.11 Benchmark
           </h2>
         </div>
         <p className="max-w-md text-sm text-zinc-400">
-          Syncthing is feature-rich, but requires manual peer pairing and
-          carries heavier overhead. BixSync is built for instant, zero-setup LAN
-          sync.
+          10 consecutive 500 MiB file transfers (5,000 MiB total) from Arch Linux
+          to a Fedora Linux VM over 5 GHz Wi-Fi, verified with SHA-256.
         </p>
       </div>
 
-      {/* Headline Stat Cards */}
-      <div className="grid divide-y divide-zinc-800/80 rounded-xl border border-zinc-800/80 bg-zinc-950/50 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      {/* BixSync Headline Stat Cards */}
+      <div className="grid divide-y divide-zinc-800/80 rounded-xl border border-zinc-800/80 bg-zinc-950/50 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
         <div className="p-6">
-          <p className="font-mono text-xs text-zinc-500">Throughput</p>
+          <p className="font-mono text-xs text-zinc-500">Avg Throughput</p>
           <p className="mt-2 font-mono text-3xl font-bold text-orange-500">
-            4.16×
+            141.59
           </p>
           <p className="mt-1 text-xs text-zinc-400">
-            141.59 MiB/s vs. 34.03 MiB/s effective workload rate
+            MiB/s effective rate (peak 177.33 MiB/s)
           </p>
         </div>
 
         <div className="p-6">
-          <p className="font-mono text-xs text-zinc-500">Memory Footprint</p>
+          <p className="font-mono text-xs text-zinc-500">Avg / Median Time</p>
           <p className="mt-2 font-mono text-3xl font-bold text-zinc-100">
-            ~11×
+            3.53 s
           </p>
           <p className="mt-1 text-xs text-zinc-400">
-            2.73–3.11 MiB RSS vs. 30.72–35.81 MiB RSS
+            Median 3.43 s • Fastest 2.82 s
           </p>
         </div>
 
         <div className="p-6">
-          <p className="font-mono text-xs text-zinc-500">Setup Time</p>
+          <p className="font-mono text-xs text-zinc-500">Process RSS</p>
           <p className="mt-2 font-mono text-3xl font-bold text-zinc-100">
-            0 config
+            ~3.0 MiB
           </p>
           <p className="mt-1 text-xs text-zinc-400">
-            Install and run: no device IDs or manual pairing
+            2.97-3.11 MiB sender • 2.73-2.84 MiB receiver
+          </p>
+        </div>
+
+        <div className="p-6">
+          <p className="font-mono text-xs text-zinc-500">SHA-256 Integrity</p>
+          <p className="mt-2 font-mono text-3xl font-bold text-emerald-400">
+            10 / 10
+          </p>
+          <p className="mt-1 text-xs text-zinc-400">
+            100% pass • Tests 1-5: 3.50 s vs 6-10: 3.56 s
           </p>
         </div>
       </div>
@@ -179,7 +188,7 @@ export default function Benchmark() {
             <div className="flex justify-between gap-4 border-b border-zinc-800/50 pb-2">
               <dt className="text-zinc-500">Total Workload</dt>
               <dd className="font-mono text-zinc-200">
-                10 files × 500 MiB (5,000 MiB / ~4.88 GiB)
+                10 files x 500 MiB (5,000 MiB / ~4.88 GiB)
               </dd>
             </div>
             <div className="flex justify-between gap-4 border-b border-zinc-800/50 pb-2">
@@ -311,11 +320,10 @@ export default function Benchmark() {
                 />
               )}
               <span
-                className={`absolute left-0 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold ${
-                  item.actor === "Sender"
-                    ? "border-orange-500/40 bg-zinc-950 text-orange-400"
-                    : "border-zinc-700 bg-zinc-950 text-zinc-300"
-                }`}
+                className={`absolute left-0 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold ${item.actor === "Sender"
+                  ? "border-orange-500/40 bg-zinc-950 text-orange-400"
+                  : "border-zinc-700 bg-zinc-950 text-zinc-300"
+                  }`}
               >
                 {item.step}
               </span>
@@ -323,11 +331,10 @@ export default function Benchmark() {
               <div className="flex-1 rounded-lg border border-zinc-800/70 bg-zinc-900/30 px-4 py-3 text-xs">
                 <div className="flex items-center gap-2">
                   <span
-                    className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${
-                      item.actor === "Sender"
-                        ? "text-orange-400"
-                        : "text-zinc-400"
-                    }`}
+                    className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${item.actor === "Sender"
+                      ? "text-orange-400"
+                      : "text-zinc-400"
+                      }`}
                   >
                     {item.actor}
                   </span>
@@ -341,6 +348,25 @@ export default function Benchmark() {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Reference Comparison: BixSync vs. Syncthing */}
+      <div className="mt-16 border-t border-zinc-800/80 pt-12">
+        <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+              Reference Comparison
+            </p>
+            <h3 className="mt-1 text-xl font-semibold tracking-tight text-zinc-50 sm:text-2xl">
+              BixSync v2.30.11 vs. Syncthing v2.1.7
+            </h3>
+          </div>
+          <p className="max-w-xl text-sm text-zinc-400">
+            Both software were tested with the same process as mentioned in
+            Benchmark Execution Flow (Per File) with the exact same hardware and
+            network configuration.
+          </p>
         </div>
       </div>
 
@@ -359,7 +385,7 @@ export default function Benchmark() {
                 <span className="text-zinc-400">
                   Aggregate Throughput (higher is better)
                 </span>
-                <span className="font-mono text-orange-400">4.16× faster</span>
+                <span className="font-mono text-orange-400">4.16x faster</span>
               </div>
               <div className="mt-2.5 space-y-2">
                 <div>
@@ -395,13 +421,13 @@ export default function Benchmark() {
                 <span className="text-zinc-400">
                   Sender Process RSS (lower is better)
                 </span>
-                <span className="font-mono text-emerald-400">~11× smaller</span>
+                <span className="font-mono text-emerald-400">~11x smaller</span>
               </div>
               <div className="mt-2.5 space-y-2">
                 <div>
                   <div className="mb-1 flex justify-between font-mono text-[11px]">
                     <span className="text-zinc-200">BixSync</span>
-                    <span className="text-zinc-200">2.97–3.11 MiB</span>
+                    <span className="text-zinc-200">2.97-3.11 MiB</span>
                   </div>
                   <div className="h-2.5 w-full overflow-hidden rounded bg-zinc-900">
                     <div
@@ -413,7 +439,7 @@ export default function Benchmark() {
                 <div>
                   <div className="mb-1 flex justify-between font-mono text-[11px]">
                     <span className="text-zinc-400">Syncthing</span>
-                    <span className="text-zinc-400">33.62–35.81 MiB</span>
+                    <span className="text-zinc-400">33.62-35.81 MiB</span>
                   </div>
                   <div className="h-2.5 w-full overflow-hidden rounded bg-zinc-900">
                     <div
@@ -431,7 +457,7 @@ export default function Benchmark() {
         <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-6">
           <div className="flex items-center justify-between">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-300">
-              Per-File Transfer Time (10 × 500 MiB)
+              Per-File Transfer Time (10 x 500 MiB)
             </h3>
             <div className="flex items-center gap-3 font-mono text-[11px]">
               <span className="flex items-center gap-1.5 text-zinc-200">
@@ -509,13 +535,12 @@ export default function Benchmark() {
                   {row.syncthing}
                 </td>
                 <td
-                  className={`hidden px-5 py-3.5 font-mono text-xs sm:table-cell ${
-                    row.status === "inconclusive"
-                      ? "text-red-400"
-                      : row.status === "tie"
-                        ? "text-yellow-400"
-                        : "text-emerald-400"
-                  }`}
+                  className={`hidden px-5 py-3.5 font-mono text-xs sm:table-cell ${row.status === "inconclusive"
+                    ? "text-red-400"
+                    : row.status === "tie"
+                      ? "text-yellow-400"
+                      : "text-emerald-400"
+                    }`}
                 >
                   {row.delta}
                 </td>
@@ -534,7 +559,7 @@ export default function Benchmark() {
         >
           {showPerFile
             ? "Hide per-file transfer times ↑"
-            : "Show per-file transfer times (10 × 500 MiB) ↓"}
+            : "Show per-file transfer times (10 x 500 MiB) ↓"}
         </button>
 
         {showPerFile && (
@@ -571,6 +596,84 @@ export default function Benchmark() {
         VirtualBox receiver; *CPU sampling methods were not fully equivalent
         across logs.
       </p>
+
+      {/* BixSync vs. Syncthing: Niche & Architecture Difference */}
+      <div className="mt-12 border-t border-zinc-800/80 pt-10">
+        <p className="font-mono text-xs uppercase tracking-wider text-orange-500">
+          Different Niches
+        </p>
+        <h3 className="mt-1 text-xl font-semibold tracking-tight text-zinc-50 sm:text-2xl">
+          BixSync vs. Syncthing
+        </h3>
+
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-xl border border-orange-500/30 bg-zinc-950/60 p-6">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs uppercase tracking-wider text-orange-400">
+                BixSync
+              </span>
+              <span className="rounded-full border border-orange-500/30 bg-orange-500/10 px-2.5 py-0.5 font-mono text-[11px] text-orange-400">
+                LAN-First
+              </span>
+            </div>
+            <h4 className="mt-3 text-lg font-semibold text-zinc-100">
+              Raw LAN speed, minimal memory, zero-config
+            </h4>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+              Built for fast local-network transfers without setup overhead.
+              Peers discover each other automatically and sync immediately with
+              a ~3 MiB memory footprint.
+            </p>
+            <ul className="mt-4 space-y-2 border-t border-zinc-800/80 pt-4 text-sm text-zinc-300">
+              <li className="flex items-center gap-2">
+                <span className="text-orange-400">•</span>
+                141.59 MiB/s throughput (4.16x faster in LAN test)
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="text-orange-400">•</span>
+                ~2.7–3.1 MiB RSS memory usage (~11x smaller)
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="text-orange-400">•</span>
+                Zero-config auto-discovery on local networks
+              </li>
+            </ul>
+          </div>
+
+          <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-6">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-xs uppercase tracking-wider text-zinc-400">
+                Syncthing
+              </span>
+              <span className="rounded-full border border-zinc-800 bg-zinc-900 px-2.5 py-0.5 font-mono text-[11px] text-zinc-400">
+                Feature-Rich
+              </span>
+            </div>
+            <h4 className="mt-3 text-lg font-semibold text-zinc-100">
+              Granular control, encryption, cross-platform
+            </h4>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+              Designed as a full-featured, general-purpose sync engine across
+              untrusted networks with extensive configuration and security
+              controls.
+            </p>
+            <ul className="mt-4 space-y-2 border-t border-zinc-800/80 pt-4 text-sm text-zinc-400">
+              <li className="flex items-center gap-2">
+                <span className="text-zinc-500">•</span>
+                Granular per-folder &amp; per-device user controls
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="text-zinc-500">•</span>
+                End-to-end encryption &amp; relay support over WAN
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="text-zinc-500">•</span>
+                Broad cross-platform support (desktop, mobile, NAS)
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
