@@ -227,96 +227,118 @@ export default function Benchmark() {
           </span>
         </div>
 
-        <div className="mt-5 space-y-2.5">
+        <div className="relative mt-6 space-y-4">
           {[
             {
-              step: "01",
+              step: "1",
               actor: "Sender",
               text: (
                 <>
-                  Starts <code className="font-mono text-zinc-300">ThreadingHTTPServer</code> on{" "}
-                  <code className="font-mono text-zinc-300">:8765</code> and samples a 5 s idle
-                  baseline via <code className="font-mono text-zinc-300">HardwareMonitor(PID)</code>.
+                  Gets hardware baseline using{" "}
+                  <code className="rounded border border-zinc-800 bg-zinc-900 px-1 py-0.5 font-mono text-[11px] text-zinc-200">
+                    psutil
+                  </code>{" "}
+                  with the running software&apos;s{" "}
+                  <code className="rounded border border-zinc-800 bg-zinc-900 px-1 py-0.5 font-mono text-[11px] text-zinc-200">
+                    PID
+                  </code>
+                  .
                 </>
               ),
             },
             {
-              step: "02",
+              step: "2",
+              actor: "Sender",
+              text: "Starts the timer.",
+            },
+            {
+              step: "3",
               actor: "Sender",
               text: (
                 <>
-                  Starts <code className="font-mono text-zinc-300">HardwareMonitor</code> and{" "}
-                  <code className="font-mono text-zinc-300">time.monotonic()</code>, writes 500 MiB (
-                  <code className="font-mono text-zinc-300">os.urandom</code>, 4 MiB chunks,{" "}
-                  <code className="font-mono text-zinc-300">os.fsync</code>), and computes SHA-256.
+                  Creates a 500 MiB file using Linux{" "}
+                  <code className="rounded border border-zinc-800 bg-zinc-900 px-1 py-0.5 font-mono text-[11px] text-zinc-200">
+                    urandom
+                  </code>{" "}
+                  and generates its{" "}
+                  <code className="rounded border border-zinc-800 bg-zinc-900 px-1 py-0.5 font-mono text-[11px] text-zinc-200">
+                    sha256sum
+                  </code>
+                  .
                 </>
               ),
             },
             {
-              step: "03",
+              step: "4",
               actor: "Sender",
-              text: (
-                <>
-                  Blocks on <code className="font-mono text-zinc-300">threading.Event.wait()</code>{" "}
-                  while BixSync/Syncthing syncs the file to Fedora.
-                </>
-              ),
+              text: "As the file is completed, starts monitoring hardware usage of the software to capture RAM usage.",
             },
             {
-              step: "04",
+              step: "5",
               actor: "Receiver",
               text: (
                 <>
-                  Polls <code className="font-mono text-zinc-300">DEST_DIR</code> every 0.2 s and
-                  starts <code className="font-mono text-zinc-300">HardwareMonitor(PID)</code> on
-                  file detection.
+                  Receives the file and waits for it to be written completely by
+                  checking for a stable size using a poll interval.
                 </>
               ),
+              note: "Sender and receiver are synced with numbered filenames, so the receiver already knows which file to check for in the current iteration.",
             },
             {
-              step: "05",
+              step: "6",
               actor: "Receiver",
               text: (
                 <>
-                  <code className="font-mono text-zinc-300">wait_until_complete()</code> checks{" "}
-                  <code className="font-mono text-zinc-300">os.path.getsize</code> every 0.2 s for
-                  5 consecutive 500 MiB matches, stops monitor, hashes SHA-256, and{" "}
-                  <code className="font-mono text-zinc-300">POST</code>s to{" "}
-                  <code className="font-mono text-zinc-300">192.168.1.10:8765/report</code>.
+                  Gathers data such as{" "}
+                  <code className="rounded border border-zinc-800 bg-zinc-900 px-1 py-0.5 font-mono text-[11px] text-zinc-200">
+                    sha256sum
+                  </code>{" "}
+                  hash and hardware baselines, and sends it to the sender&apos;s API.
                 </>
               ),
             },
             {
-              step: "06",
+              step: "7",
               actor: "Sender",
-              text: (
-                <>
-                  <code className="font-mono text-zinc-300">ReportHandler</code> sets the event;
-                  sender stops <code className="font-mono text-zinc-300">time.monotonic()</code> and{" "}
-                  <code className="font-mono text-zinc-300">HardwareMonitor</code>, verifies{" "}
-                  <code className="font-mono text-zinc-300">sender_sha256 == receiver_sha256</code>,
-                  and appends JSON.
-                </>
-              ),
+              text: "Receives the receiver's report, stops the timer, checks the hash, outputs all metrics, saves the result as JSON, and repeats.",
             },
-          ].map((item) => (
-            <div
-              key={item.step}
-              className="flex flex-col gap-2 rounded-lg border border-zinc-800/70 bg-zinc-900/30 px-4 py-3 text-xs sm:flex-row sm:items-baseline sm:gap-4"
-            >
-              <div className="flex shrink-0 items-center gap-2.5 sm:w-28">
-                <span className="font-mono text-zinc-500">{item.step}</span>
+          ].map((item, idx, arr) => (
+            <div key={item.step} className="relative flex gap-4 pl-10">
+              {idx < arr.length - 1 && (
                 <span
-                  className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-medium ${
-                    item.actor === "Sender"
-                      ? "bg-orange-500/10 text-orange-400"
-                      : "bg-zinc-800 text-zinc-300"
-                  }`}
-                >
-                  {item.actor}
-                </span>
+                  aria-hidden="true"
+                  className="absolute top-8 -bottom-4 left-[15px] w-px bg-zinc-800"
+                />
+              )}
+              <span
+                className={`absolute left-0 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold ${
+                  item.actor === "Sender"
+                    ? "border-orange-500/40 bg-zinc-950 text-orange-400"
+                    : "border-zinc-700 bg-zinc-950 text-zinc-300"
+                }`}
+              >
+                {item.step}
+              </span>
+
+              <div className="flex-1 rounded-lg border border-zinc-800/70 bg-zinc-900/30 px-4 py-3 text-xs">
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                      item.actor === "Sender"
+                        ? "text-orange-400"
+                        : "text-zinc-400"
+                    }`}
+                  >
+                    {item.actor}
+                  </span>
+                </div>
+                <p className="mt-1 leading-relaxed text-zinc-300">{item.text}</p>
+                {item.note && (
+                  <p className="mt-2 border-l-2 border-zinc-700 pl-2.5 text-[11px] leading-relaxed text-zinc-500">
+                    Note: {item.note}
+                  </p>
+                )}
               </div>
-              <p className="leading-relaxed text-zinc-400">{item.text}</p>
             </div>
           ))}
         </div>
