@@ -95,12 +95,12 @@ export default function Downloads() {
 	return (
 		<section
 			id="downloads"
-			className="mt-24 border-t border-zinc-800/80 pt-14"
+			className="mt-28 border-t border-zinc-800 pt-16"
 		>
 			<div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
 				<div>
 					<p className="font-mono text-xs uppercase tracking-wider text-orange-500">
-						Releases
+						04 / Releases
 					</p>
 					<h2 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
 						Downloads
@@ -132,7 +132,7 @@ export default function Downloads() {
 				<div className="space-y-6">
 					{/* Current / Latest Version */}
 					{latestRelease && (
-						<div className="rounded-xl border border-zinc-800 bg-zinc-950 p-6">
+						<div className="rounded-xl border border-orange-500/30 bg-zinc-900/60 p-6">
 							<div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
 								{/* Current Version + Date on mobile */}
 								<div className="flex items-center justify-between md:contents">

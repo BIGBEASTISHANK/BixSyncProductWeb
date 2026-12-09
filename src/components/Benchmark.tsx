@@ -74,12 +74,12 @@ export default function Benchmark() {
   return (
     <section
       id="benchmark"
-      className="mt-24 border-t border-zinc-800/80 pt-14"
+      className="mt-28 border-t border-zinc-800 pt-16"
     >
       <div className="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
           <p className="font-mono text-xs uppercase tracking-wider text-orange-500">
-            Technical Benchmark
+            03 / Technical Benchmark
           </p>
           <h2 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
             BixSync vs. Syncthing
@@ -216,6 +216,251 @@ export default function Benchmark() {
         </div>
       </div>
 
+      {/* Step-by-Step Benchmark Pipeline */}
+      <div className="mt-6 rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-6">
+        <div className="flex flex-col justify-between gap-2 border-b border-zinc-800/80 pb-4 sm:flex-row sm:items-center">
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-300">
+            Benchmark Execution Flow (Per File)
+          </h3>
+          <span className="font-mono text-[11px] text-zinc-500">
+            Synchronized via HTTP POST :8765/report
+          </span>
+        </div>
+
+        <div className="mt-5 space-y-2.5">
+          {[
+            {
+              step: "01",
+              actor: "Sender",
+              text: (
+                <>
+                  Starts <code className="font-mono text-zinc-300">ThreadingHTTPServer</code> on{" "}
+                  <code className="font-mono text-zinc-300">:8765</code> and samples a 5 s idle
+                  baseline via <code className="font-mono text-zinc-300">HardwareMonitor(PID)</code>.
+                </>
+              ),
+            },
+            {
+              step: "02",
+              actor: "Sender",
+              text: (
+                <>
+                  Starts <code className="font-mono text-zinc-300">HardwareMonitor</code> and{" "}
+                  <code className="font-mono text-zinc-300">time.monotonic()</code>, writes 500 MiB (
+                  <code className="font-mono text-zinc-300">os.urandom</code>, 4 MiB chunks,{" "}
+                  <code className="font-mono text-zinc-300">os.fsync</code>), and computes SHA-256.
+                </>
+              ),
+            },
+            {
+              step: "03",
+              actor: "Sender",
+              text: (
+                <>
+                  Blocks on <code className="font-mono text-zinc-300">threading.Event.wait()</code>{" "}
+                  while BixSync/Syncthing syncs the file to Fedora.
+                </>
+              ),
+            },
+            {
+              step: "04",
+              actor: "Receiver",
+              text: (
+                <>
+                  Polls <code className="font-mono text-zinc-300">DEST_DIR</code> every 0.2 s and
+                  starts <code className="font-mono text-zinc-300">HardwareMonitor(PID)</code> on
+                  file detection.
+                </>
+              ),
+            },
+            {
+              step: "05",
+              actor: "Receiver",
+              text: (
+                <>
+                  <code className="font-mono text-zinc-300">wait_until_complete()</code> checks{" "}
+                  <code className="font-mono text-zinc-300">os.path.getsize</code> every 0.2 s for
+                  5 consecutive 500 MiB matches, stops monitor, hashes SHA-256, and{" "}
+                  <code className="font-mono text-zinc-300">POST</code>s to{" "}
+                  <code className="font-mono text-zinc-300">192.168.1.10:8765/report</code>.
+                </>
+              ),
+            },
+            {
+              step: "06",
+              actor: "Sender",
+              text: (
+                <>
+                  <code className="font-mono text-zinc-300">ReportHandler</code> sets the event;
+                  sender stops <code className="font-mono text-zinc-300">time.monotonic()</code> and{" "}
+                  <code className="font-mono text-zinc-300">HardwareMonitor</code>, verifies{" "}
+                  <code className="font-mono text-zinc-300">sender_sha256 == receiver_sha256</code>,
+                  and appends JSON.
+                </>
+              ),
+            },
+          ].map((item) => (
+            <div
+              key={item.step}
+              className="flex flex-col gap-2 rounded-lg border border-zinc-800/70 bg-zinc-900/30 px-4 py-3 text-xs sm:flex-row sm:items-baseline sm:gap-4"
+            >
+              <div className="flex shrink-0 items-center gap-2.5 sm:w-28">
+                <span className="font-mono text-zinc-500">{item.step}</span>
+                <span
+                  className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-medium ${
+                    item.actor === "Sender"
+                      ? "bg-orange-500/10 text-orange-400"
+                      : "bg-zinc-800 text-zinc-300"
+                  }`}
+                >
+                  {item.actor}
+                </span>
+              </div>
+              <p className="leading-relaxed text-zinc-400">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Visual Benchmark Charts */}
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        {/* Throughput & Memory Bars */}
+        <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-6">
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-300">
+            Throughput &amp; Memory Comparison
+          </h3>
+
+          <div className="mt-5 space-y-6">
+            {/* Throughput */}
+            <div>
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-zinc-400">
+                  Aggregate Throughput (higher is better)
+                </span>
+                <span className="font-mono text-orange-400">4.16× faster</span>
+              </div>
+              <div className="mt-2.5 space-y-2">
+                <div>
+                  <div className="mb-1 flex justify-between font-mono text-[11px]">
+                    <span className="text-zinc-200">BixSync</span>
+                    <span className="text-zinc-200">141.59 MiB/s</span>
+                  </div>
+                  <div className="h-2.5 w-full overflow-hidden rounded bg-zinc-900">
+                    <div
+                      className="h-full rounded bg-orange-500"
+                      style={{ width: "100%" }}
+                    />
+                  </div>
+                </div>
+                <div>
+                  <div className="mb-1 flex justify-between font-mono text-[11px]">
+                    <span className="text-zinc-400">Syncthing</span>
+                    <span className="text-zinc-400">34.03 MiB/s</span>
+                  </div>
+                  <div className="h-2.5 w-full overflow-hidden rounded bg-zinc-900">
+                    <div
+                      className="h-full rounded bg-zinc-600"
+                      style={{ width: "24%" }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Memory */}
+            <div>
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-zinc-400">
+                  Sender Process RSS (lower is better)
+                </span>
+                <span className="font-mono text-emerald-400">~11× smaller</span>
+              </div>
+              <div className="mt-2.5 space-y-2">
+                <div>
+                  <div className="mb-1 flex justify-between font-mono text-[11px]">
+                    <span className="text-zinc-200">BixSync</span>
+                    <span className="text-zinc-200">2.97–3.11 MiB</span>
+                  </div>
+                  <div className="h-2.5 w-full overflow-hidden rounded bg-zinc-900">
+                    <div
+                      className="h-full rounded bg-orange-500"
+                      style={{ width: "8.7%" }}
+                    />
+                  </div>
+                </div>
+                <div>
+                  <div className="mb-1 flex justify-between font-mono text-[11px]">
+                    <span className="text-zinc-400">Syncthing</span>
+                    <span className="text-zinc-400">33.62–35.81 MiB</span>
+                  </div>
+                  <div className="h-2.5 w-full overflow-hidden rounded bg-zinc-900">
+                    <div
+                      className="h-full rounded bg-zinc-600"
+                      style={{ width: "100%" }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Per-File Transfer Time Chart */}
+        <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-6">
+          <div className="flex items-center justify-between">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-300">
+              Per-File Transfer Time (10 × 500 MiB)
+            </h3>
+            <div className="flex items-center gap-3 font-mono text-[11px]">
+              <span className="flex items-center gap-1.5 text-zinc-200">
+                <span className="h-2 w-2 rounded-sm bg-orange-500" />
+                BixSync
+              </span>
+              <span className="flex items-center gap-1.5 text-zinc-400">
+                <span className="h-2 w-2 rounded-sm bg-zinc-600" />
+                Syncthing
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-5 flex h-44 items-end gap-2 border-b border-zinc-800/80 pb-2">
+            {perFileTimes.map((item) => {
+              const bixPct = (parseFloat(item.bixsync) / 16) * 100;
+              const syncPct = (parseFloat(item.syncthing) / 16) * 100;
+              return (
+                <div
+                  key={item.file}
+                  className="flex h-full flex-1 flex-col items-center justify-end gap-1"
+                  title={`File ${item.file}: BixSync ${item.bixsync}s vs Syncthing ${item.syncthing}s`}
+                >
+                  <div className="flex h-full w-full items-end justify-center gap-1">
+                    <div
+                      className="w-2.5 rounded-t bg-orange-500 transition-all"
+                      style={{ height: `${bixPct}%` }}
+                    />
+                    <div
+                      className="w-2.5 rounded-t bg-zinc-600 transition-all"
+                      style={{ height: `${syncPct}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="mt-2 flex justify-between px-1 font-mono text-[10px] text-zinc-500">
+            {perFileTimes.map((item) => (
+              <span key={item.file} className="flex-1 text-center">
+                F{item.file}
+              </span>
+            ))}
+          </div>
+          <p className="mt-2 font-mono text-[11px] text-zinc-500">
+            Lower is better (seconds, max scale 16 s). Hover bars for exact
+            timings.
+          </p>
+        </div>
+      </div>
+
       {/* Comparison Table */}
       <div className="mt-6 overflow-x-auto rounded-xl border border-zinc-800/80 bg-zinc-950/50">
         <table className="w-full text-left text-sm">
@@ -300,10 +545,9 @@ export default function Benchmark() {
 
       {/* Methodology & Limitations */}
       <p className="mt-4 font-mono text-xs leading-relaxed text-zinc-500">
-        *Note: Results reflect a single one-way large-file run over 5 GHz Wi-Fi
-        with a VirtualBox receiver; *CPU sampling methods were not fully
-        equivalent across logs. Small-file, bidirectional, and conflict-recovery
-        workloads are not yet benchmarked.
+        *Note: Results reflect a single large-file run over 5 GHz Wi-Fi with a
+        VirtualBox receiver; *CPU sampling methods were not fully equivalent
+        across logs.
       </p>
     </section>
   );

@@ -27,11 +27,14 @@ export default function WhyBixSync() {
   ];
 
   return (
-    <section id="why-bixsync" className="mt-24 border-t border-zinc-800/80 pt-14">
+    <section
+      id="why-bixsync"
+      className="mt-28 border-t border-zinc-800 pt-16"
+    >
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <p className="font-mono text-xs uppercase tracking-wider text-orange-500">
-            Architecture
+            02 / Architecture
           </p>
           <h2 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
             Built for speed and local privacy
@@ -65,7 +68,7 @@ export default function WhyBixSync() {
       </div>
 
       {/* Real-World Scenario Callout */}
-      <div className="mt-8 rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-6 sm:p-7">
+      <div className="mt-8 rounded-r-xl border border-zinc-800/80 border-l-2 border-l-orange-500 bg-zinc-900/50 p-6 sm:p-7">
         <p className="font-mono text-xs uppercase tracking-wider text-zinc-400">
           Use Case • Hackathons &amp; Local Teams
         </p>

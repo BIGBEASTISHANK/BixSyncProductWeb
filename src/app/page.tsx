@@ -22,14 +22,28 @@ const jsonLd = {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#09090b] text-zinc-100">
+    <div className="relative min-h-screen bg-[#09090b] text-zinc-100">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
+      {/* Subtle architectural grid & depth */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 bg-tech-grid [mask-image:radial-gradient(ellipse_90%_75%_at_50%_0%,#000_60%,transparent_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_85%_25%,rgba(249,115,22,0.06),transparent_45%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-80 bg-gradient-to-b from-orange-500/[0.06] to-transparent"
+      />
+
       <header className="sticky top-0 z-30 border-b border-zinc-800/80 bg-[#09090b]/85 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-14">
           <a href="#" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-100">
             <img
               src="/BixSync.png"
@@ -67,7 +81,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 pt-14 pb-20 sm:px-8 lg:px-12 lg:pt-20">
+      <main className="relative z-10 mx-auto max-w-7xl px-6 pt-14 pb-20 sm:px-10 lg:px-14 lg:pt-20">
         <Hero />
         <HowItWorks />
         <WhyBixSync />
