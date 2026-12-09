@@ -70,7 +70,7 @@ export default function SyncAnimation() {
       </div>
 
       {/* Main Stage */}
-      <div className="bg-[radial-gradient(ellipse_at_top_left,rgba(56,189,248,0.08),transparent_50%),radial-gradient(ellipse_at_top_right,rgba(129,140,248,0.08),transparent_50%),radial-gradient(ellipse_at_bottom,rgba(249,115,22,0.07),transparent_60%)] px-6 py-10 sm:px-8 sm:py-12">
+      <div className="bg-[radial-gradient(ellipse_at_top_left,rgba(56,189,248,0.08),transparent_50%),radial-gradient(ellipse_at_top_right,rgba(129,140,248,0.08),transparent_50%),radial-gradient(ellipse_at_bottom,rgba(249,115,22,0.07),transparent_60%)] px-4 py-6 sm:px-8 sm:py-12">
         <style>{`
           @keyframes packetRight {
             0% { left: 0%; opacity: 0; transform: scale(0.8); }
@@ -84,11 +84,23 @@ export default function SyncAnimation() {
             85% { opacity: 1; transform: scale(1); }
             100% { left: 0%; opacity: 0; transform: scale(0.8); }
           }
+          @keyframes packetDown {
+            0% { top: 0%; opacity: 0; transform: scale(0.8); }
+            15% { opacity: 1; transform: scale(1); }
+            85% { opacity: 1; transform: scale(1); }
+            100% { top: calc(100% - 10px); opacity: 0; transform: scale(0.8); }
+          }
+          @keyframes packetUp {
+            0% { top: calc(100% - 10px); opacity: 0; transform: scale(0.8); }
+            15% { opacity: 1; transform: scale(1); }
+            85% { opacity: 1; transform: scale(1); }
+            100% { top: 0%; opacity: 0; transform: scale(0.8); }
+          }
         `}</style>
-        <div className="grid grid-cols-12 items-center gap-3 sm:gap-5">
+        <div className="grid grid-cols-1 items-center gap-4 sm:grid-cols-12 sm:gap-5">
           {/* Laptop */}
           <div
-            className={`col-span-5 rounded-xl border p-5 sm:p-6 transition-all duration-500 ease-out ${step === "create-laptop"
+            className={`sm:col-span-5 rounded-xl border p-4 sm:p-6 transition-all duration-500 ease-out ${step === "create-laptop"
                 ? "border-orange-500/60 bg-orange-500/5"
                 : step === "synced" || step === "pc-received"
                   ? "border-emerald-500/40 bg-emerald-500/5"
@@ -123,7 +135,7 @@ export default function SyncAnimation() {
             </div>
 
             {/* File Box */}
-            <div className="mt-4 min-h-[128px] sm:min-h-[144px] rounded-lg border border-zinc-800/80 bg-zinc-950/90 p-3.5 font-mono text-xs">
+            <div className="mt-4 min-h-[104px] sm:min-h-[144px] rounded-lg border border-zinc-800/80 bg-zinc-950/90 p-3 sm:p-3.5 font-mono text-xs">
               <div className="mb-2.5 flex items-center justify-between border-b border-zinc-800/70 pb-2 text-[10px]">
                 <span className="flex items-center gap-1.5 text-sky-400">
                   <FiFolder className="h-3 w-3" />
@@ -166,9 +178,9 @@ export default function SyncAnimation() {
           </div>
 
           {/* LAN Connection / Animated Pulse */}
-          <div className="col-span-2 flex flex-col items-center justify-center gap-2">
+          <div className="sm:col-span-2 flex flex-col items-center justify-center gap-2 py-1 sm:py-0">
             <span
-              className={`flex h-7 w-7 items-center justify-center rounded-full border transition-all duration-300 ${
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                 syncingRight
                   ? "border-orange-500/40 bg-orange-500/15 text-orange-400 shadow-[0_0_12px_rgba(249,115,22,0.35)]"
                   : syncingLeft
@@ -178,7 +190,34 @@ export default function SyncAnimation() {
             >
               <FiWifi className="h-3.5 w-3.5" />
             </span>
-            <div className="relative flex h-6 w-full items-center">
+
+            {/* Vertical Track (Mobile) */}
+            <div className="relative flex h-12 w-6 justify-center sm:hidden">
+              <div
+                className={`h-full w-[2px] rounded-full transition-colors duration-500 ${
+                  syncingRight
+                    ? "bg-orange-500/40"
+                    : syncingLeft
+                      ? "bg-emerald-500/40"
+                      : "bg-zinc-800"
+                }`}
+              />
+              {syncingRight && (
+                <span
+                  className="absolute h-2.5 w-2.5 rounded-full bg-orange-400 shadow-[0_0_12px_3px_rgba(249,115,22,0.8)]"
+                  style={{ animation: "packetDown 1.1s ease-in-out infinite" }}
+                />
+              )}
+              {syncingLeft && (
+                <span
+                  className="absolute h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_3px_rgba(16,185,129,0.8)]"
+                  style={{ animation: "packetUp 1.1s ease-in-out infinite" }}
+                />
+              )}
+            </div>
+
+            {/* Horizontal Track (Desktop) */}
+            <div className="relative hidden h-6 w-full items-center sm:flex">
               <div
                 className={`h-[2px] w-full rounded-full transition-colors duration-500 ${
                   syncingRight
@@ -201,14 +240,18 @@ export default function SyncAnimation() {
                 />
               )}
             </div>
-            <span className="font-mono text-[11px] text-zinc-400 transition-opacity duration-300">
+
+            <span className="font-mono text-[11px] text-zinc-400 transition-opacity duration-300 sm:hidden">
+              {syncingRight ? "syncing ↓" : syncingLeft ? "↑ syncing" : "LAN"}
+            </span>
+            <span className="hidden font-mono text-[11px] text-zinc-400 transition-opacity duration-300 sm:inline">
               {syncingRight ? "syncing →" : syncingLeft ? "← syncing" : "LAN"}
             </span>
           </div>
 
           {/* Desktop PC */}
           <div
-            className={`col-span-5 rounded-xl border p-5 sm:p-6 transition-all duration-500 ease-out ${step === "edit-pc"
+            className={`sm:col-span-5 rounded-xl border p-4 sm:p-6 transition-all duration-500 ease-out ${step === "edit-pc"
                 ? "border-orange-500/60 bg-orange-500/5"
                 : step === "synced" || step === "pc-received"
                   ? "border-emerald-500/40 bg-emerald-500/5"
@@ -243,7 +286,7 @@ export default function SyncAnimation() {
             </div>
 
             {/* File Box */}
-            <div className="mt-4 min-h-[128px] sm:min-h-[144px] rounded-lg border border-zinc-800/80 bg-zinc-950/90 p-3.5 font-mono text-xs">
+            <div className="mt-4 min-h-[104px] sm:min-h-[144px] rounded-lg border border-zinc-800/80 bg-zinc-950/90 p-3 sm:p-3.5 font-mono text-xs">
               <div className="mb-2.5 flex items-center justify-between border-b border-zinc-800/70 pb-2 text-[10px]">
                 <span className="flex items-center gap-1.5 text-indigo-400">
                   <FiFolder className="h-3 w-3" />

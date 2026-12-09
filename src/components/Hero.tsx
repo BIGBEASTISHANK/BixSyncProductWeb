@@ -13,11 +13,11 @@ export default function Hero() {
           <span>Rust 2024 • Local-First P2P Sync</span>
         </div>
 
-        <h1 className="text-4xl font-bold tracking-tight text-zinc-50 sm:text-5xl lg:leading-[1.1]">
+        <h1 className="text-2xl font-bold tracking-tight text-zinc-50 sm:text-5xl lg:leading-[1.1]">
           Peer-to-peer LAN file sync, without the cloud.
         </h1>
 
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:mt-5 sm:text-lg">
           A lightweight, peer-to-peer local network folder-based file
           synchronization tool written in Rust. BixSync automatically discovers
           other devices on the same LAN and keeps{" "}
@@ -77,7 +77,7 @@ export default function Hero() {
           </div>
 
           {/* Terminal Output */}
-          <div className="space-y-2 p-5 font-mono text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
+          <div className="space-y-2 break-words p-4 font-mono text-[11px] leading-relaxed text-zinc-300 sm:p-5 sm:text-[13px]">
             <div>
               <span className="text-orange-500">$</span>{" "}
               <span className="text-zinc-100">bixsync</span>

@@ -74,7 +74,7 @@ export default function Benchmark() {
   return (
     <section
       id="benchmark"
-      className="mt-28 border-t border-zinc-800 pt-16"
+      className="mt-20 border-t border-zinc-800 pt-12 sm:mt-28 sm:pt-16"
     >
       <div className="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>

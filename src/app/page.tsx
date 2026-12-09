@@ -22,7 +22,7 @@ const jsonLd = {
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[#09090b] text-zinc-100">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#09090b] text-zinc-100">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -43,7 +43,7 @@ export default function Home() {
       />
 
       <header className="sticky top-0 z-30 border-b border-zinc-800/80 bg-[#09090b]/85 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-14">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-10 lg:px-14">
           <a href="#" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-100">
             <img
               src="/BixSync.png"
@@ -56,7 +56,7 @@ export default function Home() {
             </span>
           </a>
 
-          <nav className="flex items-center gap-6 text-sm text-zinc-400">
+          <nav className="flex items-center gap-3 text-sm text-zinc-400 sm:gap-6">
             <a href="#how-it-works" className="hidden transition hover:text-zinc-100 sm:inline">
               How it works
             </a>
@@ -81,7 +81,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto max-w-7xl px-6 pt-14 pb-20 sm:px-10 lg:px-14 lg:pt-20">
+      <main className="relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-16 sm:px-10 sm:pt-14 sm:pb-20 lg:px-14 lg:pt-20">
         <Hero />
         <HowItWorks />
         <WhyBixSync />
