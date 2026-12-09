@@ -10,9 +10,9 @@ const comparisonRows = [
     delta: "4.16x faster",
   },
   {
-    metric: "Aggregate Effective Throughput",
-    bixsync: "141.59 MiB/s (1132.72 Mbit/s)",
-    syncthing: "34.03 MiB/s (272.24 Mbit/s)",
+    metric: "Aggregate Effective Workload Rate",
+    bixsync: "141.59 MiB/s (~1,187.7 Mbps)",
+    syncthing: "34.03 MiB/s (~285.5 Mbps)",
     delta: "4.16x higher",
   },
   {
@@ -94,7 +94,9 @@ export default function Benchmark() {
       {/* BixSync Headline Stat Cards */}
       <div className="grid divide-y divide-zinc-800/80 rounded-xl border border-zinc-800/80 bg-zinc-950/50 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
         <div className="p-6">
-          <p className="font-mono text-xs text-zinc-500">Avg Throughput</p>
+          <p className="font-mono text-xs text-zinc-500">
+            Avg Effective Workload Rate
+          </p>
           <p className="mt-2 font-mono text-3xl font-bold text-orange-500">
             141.59
           </p>
@@ -134,44 +136,39 @@ export default function Benchmark() {
         </div>
       </div>
 
+      <p className="mt-3 font-mono text-[11px] leading-relaxed text-zinc-500">
+        Effective workload rate is calculated by dividing the total workload
+        size by measured end-to-end completion time. It includes file
+        generation, synchronization, receiver-side verification, and completion
+        reporting; it is not a direct measurement of network throughput.
+      </p>
+
       {/* System Configuration & Workload Methodology */}
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-6">
+        <div className="flex flex-col rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-6">
           <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-300">
-            System &amp; Network Configuration
+            Network Configuration &amp; Diagnostics
           </h3>
-          <dl className="mt-4 space-y-2.5 text-xs">
-            <div className="flex justify-between gap-4 border-b border-zinc-800/50 pb-2">
+          <dl className="mt-4 flex flex-1 flex-col justify-between gap-2.5 text-xs">
+            <div className="flex flex-wrap justify-between gap-2 border-b border-zinc-800/50 pb-2">
               <dt className="text-zinc-500">Sender OS</dt>
               <dd className="font-mono text-zinc-200">
                 Arch Linux (192.168.1.10 • wlp128s20f3)
               </dd>
             </div>
-            <div className="flex justify-between gap-4 border-b border-zinc-800/50 pb-2">
+            <div className="flex flex-wrap justify-between gap-2 border-b border-zinc-800/50 pb-2">
               <dt className="text-zinc-500">Receiver OS</dt>
               <dd className="font-mono text-zinc-200">
-                Fedora Linux (VirtualBox • 192.168.1.2)
+                Fedora Linux (VirtualBox • 192.168.1.2 • enp0s8)
               </dd>
             </div>
-            <div className="flex justify-between gap-4 border-b border-zinc-800/50 pb-2">
-              <dt className="text-zinc-500">Virtual Network</dt>
-              <dd className="font-mono text-zinc-200">
-                Bridged Adapter (1000 Mbps virtual network)
-              </dd>
-            </div>
-            <div className="flex justify-between gap-4 border-b border-zinc-800/50 pb-2">
+            <div className="flex flex-wrap justify-between gap-2 border-b border-zinc-800/50 pb-2">
               <dt className="text-zinc-500">Wireless Link</dt>
               <dd className="font-mono text-zinc-200">
                 5 GHz Wi-Fi 5 (802.11ac • 5180 MHz • -62 dBm)
               </dd>
             </div>
-            <div className="flex justify-between gap-4 border-b border-zinc-800/50 pb-2">
-              <dt className="text-zinc-500">PHY Signaling Rate</dt>
-              <dd className="font-mono text-zinc-200">
-                RX 585.0 Mbit/s • TX 526.6 Mbit/s
-              </dd>
-            </div>
-            <div className="flex justify-between gap-4">
+            <div className="flex flex-wrap justify-between gap-2">
               <dt className="text-zinc-500">Ping Latency (9/9)</dt>
               <dd className="font-mono text-zinc-200">
                 0.284 / 0.532 / 0.730 ms (0% loss)
@@ -180,11 +177,11 @@ export default function Benchmark() {
           </dl>
         </div>
 
-        <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-6">
+        <div className="flex flex-col rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-6">
           <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-300">
             Workload &amp; Benchmark Methodology
           </h3>
-          <dl className="mt-4 space-y-2.5 text-xs">
+          <dl className="mt-4 flex flex-1 flex-col justify-between gap-2.5 text-xs">
             <div className="flex justify-between gap-4 border-b border-zinc-800/50 pb-2">
               <dt className="text-zinc-500">Total Workload</dt>
               <dd className="font-mono text-zinc-200">
@@ -222,6 +219,104 @@ export default function Benchmark() {
               </dd>
             </div>
           </dl>
+        </div>
+      </div>
+
+      {/* iperf3 Host-to-VM Diagnostics (Full Width) */}
+      <div className="mt-6 rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-6">
+        <div className="flex flex-col justify-between gap-2 border-b border-zinc-800/80 pb-4 sm:flex-row sm:items-center">
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-300">
+            iperf3 Host-to-VM Diagnostics
+          </h3>
+          <span className="font-mono text-[11px] text-zinc-500">
+            Host-to-VM measurements only • Not physical Wi-Fi throughput
+          </span>
+        </div>
+
+        <div className="mt-5 grid items-stretch gap-6 lg:grid-cols-2">
+          {/* iperf3 Test Results */}
+          <dl className="flex flex-col justify-between gap-3 text-xs">
+            <div className="flex flex-wrap justify-between gap-2 border-b border-zinc-800/50 pb-2.5">
+              <dt className="text-zinc-500">Arch → Fedora (10 seconds)</dt>
+              <dd className="text-right font-mono text-zinc-200">
+                7.97 Gbits/sec{" "}
+                <span className="block text-[10px] text-zinc-500">
+                  9.28 GBytes • 63,013 retransmissions
+                </span>
+              </dd>
+            </div>
+            <div className="flex flex-wrap justify-between gap-2 border-b border-zinc-800/50 pb-2.5">
+              <dt className="text-zinc-500">
+                Arch → Fedora (reverse, 30 seconds)
+              </dt>
+              <dd className="text-right font-mono text-zinc-200">
+                23.1 Gbits/sec{" "}
+                <span className="block text-[10px] text-zinc-500">
+                  80.8 GBytes • 0 retransmissions
+                </span>
+              </dd>
+            </div>
+            <div className="flex flex-wrap justify-between gap-2">
+              <dt className="text-zinc-500">
+                Arch → Fedora (4 parallel streams, 30 seconds)
+              </dt>
+              <dd className="text-right font-mono text-zinc-200">
+                9.31 Gbits/sec{" "}
+                <span className="block text-[10px] text-zinc-500">
+                  32.5 GBytes • 288,775 retransmissions
+                </span>
+              </dd>
+            </div>
+          </dl>
+
+          {/* Host Interface Counter Diagnostic */}
+          <div className="rounded-lg border border-zinc-800/70 bg-zinc-900/40 p-4 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-[11px] font-medium text-zinc-300">
+                wlp128s20f3 Counters (10s iperf3 test)
+              </span>
+              <span className="font-mono text-[10px] text-zinc-400">
+                Total: +137,281 bytes
+              </span>
+            </div>
+            <div className="mt-2.5 overflow-x-auto">
+              <table className="w-full text-left font-mono text-[10px]">
+                <thead className="border-b border-zinc-800/70 text-zinc-500">
+                  <tr>
+                    <th className="pb-1.5 font-medium">Counter</th>
+                    <th className="pb-1.5 font-medium">Before</th>
+                    <th className="pb-1.5 font-medium">After</th>
+                    <th className="pb-1.5 font-medium text-right">Diff</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-800/40 text-zinc-300">
+                  <tr>
+                    <td className="py-1.5 text-zinc-400">RX bytes</td>
+                    <td className="py-1.5">1,772,397,150</td>
+                    <td className="py-1.5">1,772,444,960</td>
+                    <td className="py-1.5 text-right text-zinc-200">
+                      +47,810 bytes
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-1.5 text-zinc-400">TX bytes</td>
+                    <td className="py-1.5">1,123,127,289</td>
+                    <td className="py-1.5">1,123,216,760</td>
+                    <td className="py-1.5 text-right text-zinc-200">
+                      +89,471 bytes
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2.5 text-[11px] leading-relaxed text-zinc-400">
+              The host Wi-Fi interface counters showed only a small increase
+              during the iperf3 test, despite the client reporting 9.28 GBytes
+              transferred. This indicates that the measured host-to-VM traffic
+              was not reflected as ordinary traffic on the host Wi-Fi interface.
+              The exact packet path has not been conclusively established.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -372,18 +467,18 @@ export default function Benchmark() {
 
       {/* Visual Benchmark Charts */}
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        {/* Throughput & Memory Bars */}
+        {/* Effective Workload Rate & Memory Bars */}
         <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-6">
           <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-300">
-            Throughput &amp; Memory Comparison
+            Effective Workload Rate &amp; Memory Comparison
           </h3>
 
           <div className="mt-5 space-y-6">
-            {/* Throughput */}
+            {/* Effective Workload Rate */}
             <div>
               <div className="flex items-center justify-between text-xs">
                 <span className="text-zinc-400">
-                  Aggregate Throughput (higher is better)
+                  Aggregate Effective Workload Rate (higher is better)
                 </span>
                 <span className="font-mono text-orange-400">4.16x faster</span>
               </div>
@@ -617,7 +712,7 @@ export default function Benchmark() {
               </span>
             </div>
             <h4 className="mt-3 text-lg font-semibold text-zinc-100">
-              Raw LAN speed, minimal memory, zero-config
+              Optimized for LAN speed, minimal memory, zero-config
             </h4>
             <p className="mt-2 text-sm leading-relaxed text-zinc-400">
               Built for fast local-network transfers without setup overhead.
@@ -627,11 +722,11 @@ export default function Benchmark() {
             <ul className="mt-4 space-y-2 border-t border-zinc-800/80 pt-4 text-sm text-zinc-300">
               <li className="flex items-center gap-2">
                 <span className="text-orange-400">•</span>
-                141.59 MiB/s throughput (4.16x faster in LAN test)
+                141.59 MiB/s effective workload rate (4.16x faster in LAN test)
               </li>
               <li className="flex items-center gap-2">
                 <span className="text-orange-400">•</span>
-                ~2.7–3.1 MiB RSS memory usage (~11x smaller)
+                ~2.7-3.1 MiB RSS memory usage (~11x smaller)
               </li>
               <li className="flex items-center gap-2">
                 <span className="text-orange-400">•</span>
