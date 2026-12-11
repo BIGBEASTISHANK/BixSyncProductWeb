@@ -60,6 +60,18 @@ export default function Footer() {
               BIGBEASTISHANK
             </a>
           </span>
+          <span aria-hidden="true">•</span>
+          <span>
+            Promotional help by{" "}
+            <a
+              href="https://github.com/BYAUGUSTUS/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-zinc-300 transition hover:text-orange-400"
+            >
+              Augustus
+            </a>
+          </span>
         </p>
         <a
           href={RELEASES_URL}
