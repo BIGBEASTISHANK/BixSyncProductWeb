@@ -3,10 +3,12 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import ReactMarkdown from "react-markdown";
-import { FiDownload } from "react-icons/fi";
+import { FiDownload, FiExternalLink } from "react-icons/fi";
 
 const RELEASES_URL = "https://github.com/BIGBEASTISHANK/BixSync/releases";
 const RELEASES_API_URL = "https://api.github.com/repos/BIGBEASTISHANK/BixSync/releases";
+const AUR_URL = "https://aur.archlinux.org/packages/bixsync-bin";
+const COPR_URL = "https://copr.fedorainfracloud.org/coprs/bigbeastishank/bixsync-bin/";
 
 interface GitHubAsset {
 	id: number;
@@ -65,6 +67,7 @@ export default function Downloads() {
 	const [releases, setReleases] = useState<GitHubRelease[]>([]);
 	const [loadingReleases, setLoadingReleases] = useState(true);
 	const [releasesError, setReleasesError] = useState(false);
+	const [activeDistro, setActiveDistro] = useState<"arch" | "fedora" | "other">("arch");
 
 	useEffect(() => {
 		let active = true;
@@ -91,6 +94,7 @@ export default function Downloads() {
 
 	const latestRelease = releases[0];
 	const previousReleases = releases.slice(1);
+	const versionTag = latestRelease?.tag_name || "v2.30.11";
 
 	return (
 		<section
@@ -107,8 +111,173 @@ export default function Downloads() {
 					</h2>
 				</div>
 				<p className="text-sm text-zinc-400">
-					Grab the latest release or browse previous versions from GitHub.
+					Grab the latest release from GitHub or install via your distro&apos;s package repository.
 				</p>
+			</div>
+
+			{/* Popular Distros */}
+			<div className="mb-8 rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-5 sm:p-6">
+				<div className="flex flex-col justify-between gap-4 border-b border-zinc-800/80 pb-4 sm:flex-row sm:items-center">
+					<div>
+						<h3 className="font-mono text-sm font-semibold text-zinc-100">
+							Download for Popular Distros
+						</h3>
+						<p className="mt-1 text-xs text-zinc-400">
+							Install directly from community repositories and enable the systemd user service.
+						</p>
+					</div>
+					<div className="inline-flex rounded-lg border border-zinc-800 bg-zinc-950 p-1">
+						<button
+							type="button"
+							onClick={() => setActiveDistro("arch")}
+							className={`cursor-pointer rounded-md px-3 py-1.5 font-mono text-xs font-medium transition select-none ${
+								activeDistro === "arch"
+									? "bg-orange-600 text-white"
+									: "text-zinc-400 hover:text-zinc-200"
+							}`}
+						>
+							Arch-based Distros
+						</button>
+						<button
+							type="button"
+							onClick={() => setActiveDistro("fedora")}
+							className={`cursor-pointer rounded-md px-3 py-1.5 font-mono text-xs font-medium transition select-none ${
+								activeDistro === "fedora"
+									? "bg-orange-600 text-white"
+									: "text-zinc-400 hover:text-zinc-200"
+							}`}
+						>
+							Fedora 43+
+						</button>
+						<button
+							type="button"
+							onClick={() => setActiveDistro("other")}
+							className={`cursor-pointer rounded-md px-3 py-1.5 font-mono text-xs font-medium transition select-none ${
+								activeDistro === "other"
+									? "bg-orange-600 text-white"
+									: "text-zinc-400 hover:text-zinc-200"
+							}`}
+						>
+							Other Distros
+						</button>
+					</div>
+				</div>
+
+				{activeDistro === "arch" ? (
+					<div className="mt-5 space-y-4">
+						<div>
+							<p className="mb-2 font-mono text-xs font-medium text-zinc-300">
+								Install with <code className="text-orange-400">paru</code>:
+							</p>
+							<pre className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 font-mono text-xs leading-relaxed text-zinc-200">
+								<code>paru -S bixsync-bin</code>
+							</pre>
+						</div>
+						<div>
+							<p className="mb-2 font-mono text-xs font-medium text-zinc-300">
+								Or install with <code className="text-orange-400">yay</code>:
+							</p>
+							<pre className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 font-mono text-xs leading-relaxed text-zinc-200">
+								<code>yay -S bixsync-bin</code>
+							</pre>
+						</div>
+						<div>
+							<p className="mb-2 font-mono text-xs font-medium text-zinc-300">
+								Or build manually with <code className="text-orange-400">makepkg -si</code>:
+							</p>
+							<pre className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 font-mono text-xs leading-relaxed text-zinc-200">
+								<code>{`git clone https://aur.archlinux.org/bixsync-bin.git\ncd bixsync-bin\nmakepkg -si`}</code>
+							</pre>
+						</div>
+						<div>
+							<p className="mb-2 font-mono text-xs font-medium text-zinc-300">
+								Enable and start the user service:
+							</p>
+							<pre className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 font-mono text-xs leading-relaxed text-zinc-200">
+								<code>systemctl --user enable --now bixsync.service</code>
+							</pre>
+						</div>
+						<div>
+							<a
+								href={AUR_URL}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs font-medium text-orange-400 transition hover:text-orange-300 hover:underline select-none"
+							>
+								View bixsync-bin on AUR
+								<FiExternalLink className="h-3.5 w-3.5" />
+							</a>
+						</div>
+					</div>
+				) : activeDistro === "fedora" ? (
+					<div className="mt-5 space-y-4">
+						<div>
+							<p className="mb-2 font-mono text-xs font-medium text-zinc-300">
+								Enable COPR repository:
+							</p>
+							<pre className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 font-mono text-xs leading-relaxed text-zinc-200">
+								<code>{`sudo dnf install dnf-plugins-core\nsudo dnf copr enable bigbeastishank/bixsync-bin`}</code>
+							</pre>
+						</div>
+						<div>
+							<p className="mb-2 font-mono text-xs font-medium text-zinc-300">
+								Install BixSync:
+							</p>
+							<pre className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 font-mono text-xs leading-relaxed text-zinc-200">
+								<code>sudo dnf install bixsync</code>
+							</pre>
+						</div>
+						<div>
+							<p className="mb-2 font-mono text-xs font-medium text-zinc-300">
+								Enable and start the user service:
+							</p>
+							<pre className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 font-mono text-xs leading-relaxed text-zinc-200">
+								<code>{`systemctl --user daemon-reload\nsystemctl --user enable --now bixsync.service`}</code>
+							</pre>
+						</div>
+						<div>
+							<a
+								href={COPR_URL}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs font-medium text-orange-400 transition hover:text-orange-300 hover:underline select-none"
+							>
+								View on Fedora COPR
+								<FiExternalLink className="h-3.5 w-3.5" />
+							</a>
+						</div>
+					</div>
+				) : (
+					<div className="mt-5 space-y-4">
+						<p className="text-xs leading-relaxed text-zinc-400">
+							Download the binary directly from the GitHub Releases below, or install system-wide with <code className="text-orange-400">curl</code>:
+						</p>
+						<div>
+							<p className="mb-2 font-mono text-xs font-medium text-zinc-300">
+								Install BixSync:
+							</p>
+							<pre className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 font-mono text-xs leading-relaxed text-zinc-200">
+								<code>{`sudo install -d /opt/bixsync /usr/local/bin /usr/share/pixmaps /usr/lib/systemd/user\nsudo curl -fsSL https://github.com/BIGBEASTISHANK/BixSync/releases/download/${versionTag}/bixsync-linux-x86_64 -o /opt/bixsync/bixsync-linux-x86_64\nsudo chmod 755 /opt/bixsync/bixsync-linux-x86_64\nsudo ln -sf /opt/bixsync/bixsync-linux-x86_64 /usr/local/bin/bixsync\nsudo curl -fsSL https://bixsync.vercel.app/BixSync.png -o /usr/share/pixmaps/bixsync.png\nsudo curl -fsSL https://github.com/BIGBEASTISHANK/BixSync/releases/download/${versionTag}/bixsync.service -o /usr/lib/systemd/user/bixsync.service`}</code>
+							</pre>
+						</div>
+						<div>
+							<p className="mb-2 font-mono text-xs font-medium text-zinc-300">
+								Enable and start the user service:
+							</p>
+							<pre className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 font-mono text-xs leading-relaxed text-zinc-200">
+								<code>{`systemctl --user daemon-reload\nsystemctl --user enable --now bixsync.service`}</code>
+							</pre>
+						</div>
+						<div>
+							<p className="mb-2 font-mono text-xs font-medium text-zinc-300">
+								Remove BixSync:
+							</p>
+							<pre className="overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950 p-3.5 font-mono text-xs leading-relaxed text-zinc-200">
+								<code>{`systemctl --user disable --now bixsync.service\nsudo rm -rf /opt/bixsync /usr/local/bin/bixsync /usr/share/pixmaps/bixsync.png /usr/lib/systemd/user/bixsync.service\nsystemctl --user daemon-reload`}</code>
+							</pre>
+						</div>
+					</div>
+				)}
 			</div>
 
 			{loadingReleases ? (
