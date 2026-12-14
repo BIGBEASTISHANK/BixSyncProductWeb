@@ -3,6 +3,7 @@ import HowItWorks from "@/components/HowItWorks";
 import WhyBixSync from "@/components/WhyBixSync";
 import Benchmark from "@/components/Benchmark";
 import Downloads from "@/components/Downloads";
+import NavbarVersion from "@/components/NavbarVersion";
 import Footer from "@/components/Footer";
 
 const jsonLd = {
@@ -51,9 +52,7 @@ export default function Home() {
               className="h-6 w-6 rounded object-cover"
             />
             <span>BixSync</span>
-            <span className="hidden rounded border border-zinc-800 bg-zinc-900 px-1.5 py-0.5 font-mono text-[11px] font-normal text-zinc-400 sm:inline-block">
-              v2.30.11
-            </span>
+            <NavbarVersion />
           </a>
 
           <nav className="flex items-center gap-3 text-sm text-zinc-400 sm:gap-6">

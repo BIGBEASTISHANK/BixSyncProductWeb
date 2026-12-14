@@ -64,12 +64,12 @@ export default function Footer() {
           <span>
             Promotional help by{" "}
             <a
-              href="https://github.com/BYAUGUSTUS/"
+              href="https://www.senbonhb.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-zinc-300 transition hover:text-orange-400"
             >
-              Augustus
+              Senbon
             </a>
           </span>
         </p>
