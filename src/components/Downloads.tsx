@@ -24,6 +24,7 @@ interface GitHubRelease {
 	body: string;
 	published_at: string;
 	html_url: string;
+	prerelease?: boolean;
 	assets: GitHubAsset[];
 }
 
@@ -92,9 +93,11 @@ export default function Downloads() {
 		};
 	}, []);
 
-	const latestRelease = releases[0];
-	const previousReleases = releases.slice(1);
-	const versionTag = latestRelease?.tag_name || "v2.30.11";
+	const stableReleases = releases.filter((rel) => !rel.prerelease);
+	const prereleases = releases.filter((rel) => rel.prerelease);
+	const latestRelease = stableReleases[0];
+	const previousReleases = stableReleases.slice(1);
+	const versionTag = latestRelease?.tag_name || prereleases[0]?.tag_name || "v2.30.11";
 
 	return (
 		<section
@@ -387,6 +390,61 @@ export default function Downloads() {
 										{rel.body && <ReleaseNotes body={rel.body} compact />}
 									</div>
 								))}
+							</div>
+						</div>
+					)}
+
+					{/* Pre-release / Unstable */}
+					{prereleases.length > 0 && (
+						<div className="mt-10 border-t border-zinc-800 pt-8">
+							<div className="mb-4 flex items-center justify-between gap-2">
+								<div>
+									<h3 className="font-mono text-sm font-semibold tracking-wider text-amber-400 uppercase select-none">
+										Pre-release / Unstable
+									</h3>
+									<p className="mt-1 text-xs text-zinc-500">
+										Experimental builds that may contain bugs or breaking changes.
+									</p>
+								</div>
+								<span className="rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-400 select-none">
+									Unstable
+								</span>
+							</div>
+							<div className="rounded-xl border border-amber-500/30 bg-zinc-950/50 p-5">
+								<div className="divide-y divide-zinc-800/80">
+									{prereleases.map((rel) => (
+										<div key={rel.id} className="py-3 text-sm first:pt-0 last:pb-0">
+											<div className="flex flex-wrap items-center justify-between gap-2">
+												<div className="flex flex-wrap items-center gap-2.5">
+													<span className="font-mono font-medium text-zinc-200 select-none">
+														{rel.name || rel.tag_name}
+													</span>
+													{rel.name && rel.name !== rel.tag_name && (
+														<span className="font-mono text-xs text-zinc-500 select-none">
+															({rel.tag_name})
+														</span>
+													)}
+													<span className="font-mono text-xs text-zinc-500 select-none">
+														{new Date(rel.published_at).toLocaleDateString(undefined, {
+															year: "numeric",
+															month: "short",
+															day: "numeric",
+														})}
+													</span>
+												</div>
+												<a
+													href={rel.html_url}
+													target="_blank"
+													rel="noopener noreferrer"
+													className="cursor-pointer font-mono text-xs text-amber-400 transition hover:underline select-none"
+												>
+													View Pre-release →
+												</a>
+											</div>
+											{rel.body && <ReleaseNotes body={rel.body} compact />}
+										</div>
+									))}
+								</div>
 							</div>
 						</div>
 					)}
